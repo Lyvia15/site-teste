@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <title>Camisetas Artesanais</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; 
+      padding: 0;
+      background-image: url('https://wallpapers.com/images/high/best-disney-background-1920-x-1200-z52hqidl5osmaj11.webp'); /* coloque o nome exato da sua imagem */
+      background-size: cover;       /* ocupa toda a tela */
+      background-position: center;  /* centraliza */
+      background-repeat: no-repeat; /* evita repetição */
+      background-attachment: fixed; /* mantém fixo ao rolar */
+    }
+
+    header {
+      background-color: rgba(148, 136, 136, 0.568); /* leve transparência para destacar sobre o fundo */
+      color: rgb(0, 0, 0);
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      background-color: rgba(68, 68, 68, 0.8);
+      display: flex;
+      justify-content: center;
+    }
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+    }
+    nav a:hover {
+      background-color: #666;
+    }
+    .banner {
+      text-align: center;
+      padding: 40px;
+      background: rgba(238, 238, 238, 0.8); /* transparência para não esconder o fundo */
+    }
+    .produtos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+    .produto {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin: 10px;
+      width: 250px;
+      text-align: center;
+      padding: 15px;
+    }
+    .produto img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    .produto h3 {
+      margin: 10px 0;
+    }
+    .produto button {
+      background-color: #333;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .produto button:hover {
+      background-color: #555;
+    }
+    footer {
+      background-color: rgba(51, 51, 51, 0.8);
+      color: rgb(250, 250, 250);
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Bomfim Art's</h1>
+    <p>Feitas à mão com inspiração em desenhos animados</p>
+  </header>
+
+  <nav>
+    <a href="#">Início</a>
+    <a href="#">Catálogo</a>
+    <a href="#">Sobre Nós</a>
+    <a href="#">Contato</a>
+    <a href="#">Carrinho</a>
+  </nav>
+
+  <div class="banner">
+    <h2>Exclusividade e Arte em Cada Camiseta</h2>
+    <p>Peças únicas, feitas com carinho e criatividade.</p>
+  </div>
+<section class="produtos">
+  <div class="produto">
+    <img src="imagens/camiseta1.jpg.png" alt="Camiseta artesanal 1">
+    <h3>Camiseta Cartoon Minimalista</h3>
+    <p>R$ 79,90</p>
+   <button onclick="adicionarAoCarrinho('Camiseta Cartoon Minimalista', 79.90)">
+  Adicionar ao Carrinho
+</button>
+  </div>
+
+  <div class="produto">
+    <img src="imagens/camiseta2.jpg.png" alt="Camiseta artesanal 2">
+    <h3>Camiseta Arte Abstrata</h3>
+    <p>R$ 89,90</p>
+    <button onclick="adicionarAoCarrinho('Camiseta Arte Abstrata', 89.90)">
+      Adicionar ao Carrinho
+    </button>
+  </div>
+
+  <div class="produto">
+    <img src="imagens/camiseta3.jpg.png" alt="Camiseta artesanal 3">
+    <h3>Camiseta Cultura Pop</h3>
+    <p>R$ 99,90</p>
+        <button onclick="adicionarAoCarrinho('Camiseta Cultura Pop', 99.90)">
+        Adicionar ao Carrinho
+        </button>       
+  </div>
+</section>
+
+  <footer>
+    <p>&copy; 2026 Camisetas Artesanais - Todos os direitos reservados</p>
+    <p>Contato: camisetas@artesanais.com | WhatsApp: (11) 99999-9999</p>
+  </footer>
+
+  <script>
+  let carrinho = [];
+
+  function adicionarAoCarrinho(nome, preco) {
+    carrinho.push({ nome, preco });
+    atualizarCarrinho();
+  }
+
+  function atualizarCarrinho() {
+    const listaCarrinho = document.getElementById("lista-carrinho");
+    const totalCarrinho = document.getElementById("total-carrinho");
+
+    listaCarrinho.innerHTML = ""; // limpa a lista
+
+    let total = 0;
+    carrinho.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+      listaCarrinho.appendChild(li);
+      total += item.preco;
+    });
+
+    totalCarrinho.textContent = `Total: R$ ${total.toFixed(2)}`;
+  }
+</script>
+<script>
+  // Exemplo de produtos (pode ser substituído por dados dinâmicos)
+  const produtos = [
+    { nome: "Camiseta Cartoon Minimalista", preco: 79.90 },
+    { nome: "Camiseta Arte Abstrata", preco: 89.90 },
+    { nome: "Camiseta Cultura Pop", preco: 99.90 }
+  ];
+
+  // Função para adicionar produtos ao carrinho
+  function adicionarAoCarrinho(nome, preco) {
+    carrinho.push({ nome, preco });
+    atualizarCarrinho();
+  }
+
+  // Função para atualizar a exibição do carrinho
+  function atualizarCarrinho() {
+    const listaCarrinho = document.getElementById("lista-carrinho");
+    const totalCarrinho = document.getElementById("total-carrinho");
+
+    listaCarrinho.innerHTML = "Lista do Carrinho"; // Limpa a lista do carrinho
+
+    let total = 0;
+    carrinho.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+      listaCarrinho.appendChild(li);
+      total += item.preco;
+    });
+
+    totalCarrinho.textContent = `Total: R$ ${total.toFixed(2)}`;
+  }
+
+</script>
+<section class="carrinho">
+  <h2>🛒 Seu Carrinho</h2>
+  <ul id="lista-carrinho"></ul>
+  <p id="total-carrinho">Total: R$ 0,00</p>
+
+ <button class="limpar-carrinho" onclick="limparCarrinho()">🧹 Limpar Carrinho</button>
+  <script>
+    function limparCarrinho() {
+      carrinho = [];
+      atualizarCarrinho();
+    }
+    
+  </script>
+</section>
+
+</body>
+</html>
